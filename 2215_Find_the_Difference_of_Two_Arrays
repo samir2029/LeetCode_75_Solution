@@ -1,0 +1,113 @@
+/**
+ * Return an array of arrays of size *returnSize.
+ * The sizes of the arrays are returned as *returnColumnSizes array.
+ * Note: Both returned array and *columnSizes array must be malloced, assume caller calls free().
+ */
+int** findDifference(int* nums1, int nums1Size, int* nums2, int nums2Size, int* returnSize, int** returnColumnSizes){
+
+    int i, j, k1=0, k2=0, count=0;
+
+    int** ptr;  
+    ptr=(int**) malloc (2 * sizeof(int*));
+    ptr[0]=(int*) malloc (1000 * sizeof(int));
+    ptr[1]=(int*) malloc (1000 * sizeof(int));
+
+    *returnColumnSizes = malloc (2 * sizeof(int));
+
+i=0;
+j=i+1;
+
+if(nums1Size>1){ 
+    while(i<nums1Size && j<nums1Size){
+
+        if(nums1[i]==nums1[j]){
+            nums1[j]=10000;
+        }
+
+        if(j==nums1Size-1){
+            i++;
+            j=i;
+        }
+
+            j++;
+        }
+}
+
+
+i=0;
+j=i+1;
+
+if(nums2Size>1){ 
+    while(i<nums2Size && j<nums2Size){
+
+        if(nums2[i]==nums2[j]){
+            nums2[j]=10000;
+        }
+
+        if(j==nums2Size-1){
+            i++;
+            j=i;
+        }
+
+            j++;
+        }
+}
+
+i=0;
+j=0;
+     while(i<nums1Size){
+
+        if(nums1[i]==nums2[j]){
+            nums2[j]=10000;
+            count++;
+        }
+
+        if(j==(nums2Size-1)){
+
+            if(count>0){
+                count=0;
+                nums1[i]=10000;
+                i++;
+                j=-1;
+            }
+
+            else{
+                i++; 
+                j=-1;
+            }
+        }
+
+        j++;
+
+        }
+
+i=0;
+        while(i<nums1Size){
+
+            if(nums1[i]!=10000){
+                ptr[0][k1]=nums1[i];
+                k1++;
+            }
+
+            i++;
+        }
+
+    i=0;
+        while(i<nums2Size){
+
+            if(nums2[i]!=10000){
+                ptr[1][k2]=nums2[i];
+                k2++;
+
+            }
+
+            i++;
+        }
+
+    *returnSize=2;
+    (*returnColumnSizes)[0] = k1;
+    (*returnColumnSizes)[1] = k2;
+
+    return ptr;
+
+}
