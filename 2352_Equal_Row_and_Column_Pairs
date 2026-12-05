@@ -1,0 +1,42 @@
+int equalPairs(int** grid, int gridSize, int* gridColSize) {
+
+    int i=0, k1=0, k2=0;
+    int count=0, same=0;
+
+    while(k1<gridSize){
+
+        if(i==gridSize){
+
+            if(count==gridSize){
+                same++;
+            }
+
+            count=0;
+            i=0;
+            k2++;
+        }
+
+        if(k2==gridSize){
+            k1++;
+            k2=0;
+        }
+
+        if(k1==gridSize){
+            break;
+        }
+
+        if(grid[k1][i]==grid[i][k2]){ 
+            count++;
+            i++;
+
+        }
+
+        else{
+            i=0;
+            k2++;
+            count=0;
+        }
+    }
+
+    return same;  
+}
