@@ -1,0 +1,102 @@
+char* predictPartyVictory(char* senate) {
+
+    int i=0;
+    int j=i+1;
+
+    char *arr1, *arr2;
+    arr1=(char*) malloc (8* sizeof(char));
+    arr2=(char*) malloc (5* sizeof(char));
+
+    arr1[0]='R'; arr1[1]='a'; arr1[2]='d'; arr1[3]='i';
+    arr1[4]='a'; arr1[5]='n'; arr1[6]='t'; arr1[7]='\0';
+
+    arr2[0]='D'; arr2[1]='i'; arr2[2]='r'; arr2[3]='e'; 
+    arr2[4]='\0';
+    
+    int n=strlen(senate);
+    int r=0, d=0;
+    
+    if(n==1){
+        if(senate[0]=='R')
+        return arr1;
+        
+        else
+        return arr2;
+        }
+        
+        while(senate[i]!='\0'){
+            
+            if(senate[i]=='R')
+            r++;
+            
+            if(senate[i]=='D')
+            d++;
+            
+            i++;
+            
+            }
+            
+            i=0;
+            
+            while(r!=0 && d!=0){
+                
+                if(senate[i]=='R'){
+                    if(senate[j]=='D'){
+                        senate[j]='1';
+                        d--;
+                        i++;
+                        j=i+1;
+                        }
+                        
+                        else
+                        j++;
+                        }
+                        
+                        if(i==n){
+                            i=0;
+                            j=i+1;
+                            }
+                            
+                            if(senate[i]=='1'){
+                                i++;
+                                j=i+1;
+                                }
+                                
+                                if(j==n)
+                                j=0;
+                                
+                                if(senate[i]=='D'){
+                                    if(senate[j]=='R'){
+                                        r--;
+                                        senate[j]='1';
+                                        i++;
+                                        j=i+1;
+                                        }
+                                        
+                                        else{
+                                            j++;
+                                            }
+                                            }
+                                            
+                                            if(i==n){
+                                                i=0;
+                                                j=i+1;
+                                                }
+                                                
+                                                if(senate[i]=='1'){
+                                                    i++;
+                                                    j=i+1;
+                                                    }
+                                                    
+                                                    if(j==n)
+                                                    j=0; 
+                                                    }
+                                                    
+                                                    if(d==0){
+                                                        return arr1;
+                                                        }
+                                                        
+                                                        else{
+                                                            return arr2;
+                                                            }
+                                                            }
