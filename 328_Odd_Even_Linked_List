@@ -1,0 +1,49 @@
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     struct ListNode *next;
+ * };
+ */
+struct ListNode* oddEvenList(struct ListNode* head) {
+
+    int i=0, j=0;
+
+    int *ptr1, *ptr2;
+    ptr1=(int*) malloc (10000* sizeof(int));
+    ptr2=(int*) malloc (10000* sizeof(int));
+
+    struct ListNode *point=head;
+
+    
+    while(point!=NULL){
+       
+            ptr1[i]=point->val;
+            point=point->next;
+            i++;
+
+            if(point==NULL)
+            break;
+
+            ptr2[j]=point->val;
+            point=point->next;
+            j++;
+        }
+
+    point=head;
+
+    for(int k=0; k<i; k++){
+        point->val=ptr1[k];
+        point=point->next;
+
+    }
+  
+    for(int k=0; k<j; k++){
+        point->val=ptr2[k];
+        point=point->next;
+
+    }
+
+    return head;
+    
+}
